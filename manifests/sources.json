@@ -1,0 +1,46 @@
+{
+  "List_Proteins_in_SL.txt": {
+    "sha256": "5c90ee7eb90286c3ed39d635f18448833857c1ae4eb5afb299eeadae87087169",
+    "url": "https://raw.githubusercontent.com/DiNg1011/SLMGAE/ba0c7016922fbec569f8adda5153c28a5392ec58/data/List_Proteins_in_SL.txt"
+  },
+  "hgnc_complete_set_2026-09-28.tsv": {
+    "sha256": "3e5da5b757afce6cae333d3e6c97a59ff3aadfb13da1c70f89d9a8f252b9e7ec",
+    "url": "https://www.genenames.org/download/archive/"
+  },
+  "Human_SL.csv": {
+    "sha256": "99ca92fb0fe6d99d8004aec63ff2417267a77aac06091ae783c18b6bde90ce0a",
+    "url": "https://raw.githubusercontent.com/JieZheng-ShanghaiTech/NSF4SL/de000dec9993286e3228331c51a543668f6c832d/data/sl_data/Human_SL.csv"
+  },
+  "Human_GOsim.txt": {
+    "sha256": "dc9b077133c9f468fda94ba0c8cfc1fcc8c05ddd04d7c69de426e4dd6d7b1a1b",
+    "url": "https://media.githubusercontent.com/media/DiNg1011/SLMGAE/ba0c7016922fbec569f8adda5153c28a5392ec58/data/Human_GOsim.txt"
+  },
+  "Human_GOsim_CC.txt": {
+    "sha256": "b227e4a64e2056f355b212aecd569a738278e38c562c0eec544d8c71efe527ad",
+    "url": "https://media.githubusercontent.com/media/DiNg1011/SLMGAE/ba0c7016922fbec569f8adda5153c28a5392ec58/data/Human_GOsim_CC.txt"
+  },
+  "BIOGRID-ORGANISM-4.4.223.tab3.zip": {
+    "sha256": "b284223722e6eeb646d631e652a7c8b6e420faa659064bed32a5f59a0f7b2a91",
+    "url": "https://downloads.thebiogrid.org/Download/BioGRID/Release-Archive/BIOGRID-4.4.223/BIOGRID-ORGANISM-4.4.223.tab3.zip"
+  },
+  "ReactomePathways.gmt.zip": {
+    "url": "https://reactome.org/download-data",
+    "sha256": "6056fcd95dc8f09740c8bb64c2765bea1386ce91b9b19cd10bcd45d30451805c",
+    "current_download": "https://reactome.org/download/current/ReactomePathways.gmt.zip"
+  },
+  "corum_humanComplexes.txt": {
+    "url": "https://mips.helmholtz-muenchen.de/corum/",
+    "sha256": "5e40556eb59bb767f3396ba8c080f64c777903ffca9102345fdc35662a2e0282",
+    "current_download": "https://mips.helmholtz-muenchen.de/fastapi-corum/public/file/download_current_file?file_id=human&file_format=txt"
+  },
+  "9606.tsv": {
+    "url": "https://www.ebi.ac.uk/complexportal/download",
+    "sha256": "f9e977e0cce4f518de066eb267c70cabc2f8c1e659cfc1c164fbee41d4380d53",
+    "current_download": "https://ftp.ebi.ac.uk/pub/databases/intact/complex/current/complextab/9606.tsv"
+  },
+  "hgnc_complete_set.txt": {
+    "url": "https://www.genenames.org/download/archive/",
+    "sha256": "6df77ac3cbaeb86a6dce5e17d851ebb27b6b3cdcd2471a211a3d8464f00c54c4",
+    "current_download": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
+  }
+}

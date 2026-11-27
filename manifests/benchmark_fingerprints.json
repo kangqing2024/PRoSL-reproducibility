@@ -1,0 +1,24 @@
+{
+  "arrays": {
+    "symbols": "09d73260f88bd9f451e6ec9603e3e49d5a511a62db98fadb5e86ea0fc69aea94",
+    "entrez": "0e347b13823ce9d902a04c98cf83381edfd46fbe17930b9383c160e97aa71539",
+    "bp": "7041c976688ecee86f3d84b3a3c5bcbaa813373e7078d0c082bbbec1d167ccaf",
+    "cc": "b90e2f9edff0ebdab28933adcc30b3aecd739d818225a730f35c9af978876f47",
+    "known": "1752eb922fd7fce64648eca5ba63b55506ecb196866c4747932ec6bd15f7a07a",
+    "positives": "81e89a879e37a26acc2edc6be0c74d6ee32243eb53c1e2f14885509ad00643be",
+    "biogrid": "12b8dd4c3c50ea6c8eb62a898cc4a48f210344bb0c3f4aa69cfbb3cfa1db3f25",
+    "membership": "715dd7fc429835531d5679a858f32373d09c61e3b50d5fcb28903de4b7f90299"
+  },
+  "splits": {
+    "CV2": [
+      "f0503795bb6df2cb8fd0d551f3c49ee8e450695537d8d7a31c4d96f2fe6c00c4",
+      "96606f74fb1f036526b043cf613ff55cb8450e4ea75efb15bde894d74562a200",
+      "6d2970a720b1c406bcb9ca81c4a2d3421296ece7959d8c9f4678991b87b53bc6"
+    ],
+    "repeat": [
+      "99aefa268e9e3fd3ef2f4f41d2d5575fcdffb4356ea8c9e52fe83e351c138bc9",
+      "0f6edfe583622f19bb2fc45dd183cc8c585455828de60e41d380fd73f04acaa7",
+      "26fcc5ecad680bbcd5912f14278e99161512dcbb341f8a115f9373f06b6a4a5f"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# Tested with CPython 3.13.5 on Windows AMD64
+# CUDA PyTorch build; CPU users can use requirements.txt.
+--extra-index-url https://download.pytorch.org/whl/cu128
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.0
+torch==2.11.0+cu128
+threadpoolctl==3.6.0
