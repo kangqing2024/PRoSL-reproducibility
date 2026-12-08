@@ -1,0 +1,5 @@
+# Verified with CPython 3.13.5 on Windows AMD64
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.17.1
+scikit-learn==1.9.0

@@ -1,17 +1,17 @@
 # PRoSL paper code and reproducibility
 
-Minimal code release accompanying *Evaluating biological scores beyond partner degree in gene-held-out synthetic lethal partner ranking*.
+Code accompanying *Evaluating biological scores beyond partner degree in gene-held-out synthetic lethal partner ranking*.
 
-- `prosl/`: gene-held-out training, partner-degree calibration, scoring, and evaluation.
-- `preparation/` and `manifests/`: input reconstruction, split preparation, source URLs, and benchmark fingerprints.
-- `analysis/`: verification of frozen benchmark scores, fixed-budget results, and exploratory external endpoints.
-- `examples/` and `tests/`: a synthetic input generator and protocol tests.
+## Obtain the publication version
 
-The model and benchmark release used in the study was PRoSL v0.3.1 (`b494d64`). The revised reviewer replay was introduced in `77dacb1`, with exploratory endpoint replay added in `f4abfcc`. The commit identifiers track the research source versions. This repository contains the selected publication snapshot.
+Use the immutable commit linked in the paper, or the publication release:
+https://github.com/kangqing2024/PRoSL-reproducibility/releases/tag/tcbb-submission-v1
 
-## Replay the reported comparisons
+The release supplies PRoSL-reviewer-replay.zip with frozen predictions, input manifests and offline replay inputs. Historical identifiers v0.3.1 (b494d64), revised replay 77dacb1 and endpoint replay f4abfcc record earlier research-source versions. The publication snapshot is the retrievable version in this repository.
 
-Obtain `PRoSL-reviewer-replay.zip` from the paper's supplementary files. It supplies the frozen scores, input manifests, and offline verification inputs. Use Python 3.11 or newer.
+## Replay the reported comparisons on CPU
+
+Use Python 3.11 or newer. Download PRoSL-reviewer-replay.zip from the release or obtain the identical file from the paper's supplementary material. Run commands from the repository root:
 
 ~~~sh
 python -m pip install numpy pandas scipy scikit-learn
@@ -19,9 +19,17 @@ python -m analysis.reviewer_replay /path/to/PRoSL-reviewer-replay.zip
 python -m analysis.endpoint_sensitivity /path/to/PRoSL-reviewer-replay.zip
 ~~~
 
-The first command after installation verifies the matched cold-start comparisons, paralogue exclusion, fusion variants, and measured-screen results. The second reproduces the continuous-GI and relaxed-threshold sensitivity results. Both replay commands run on CPU without downloading data. See the archive README for its additional checks.
+The first replay verifies matched cold-start comparator coverage, validation weights, AP, paralogue exclusion, alternative fusion rules, measured-screen summaries and paired intervals. The second prints the continuous-GI and relaxed HCT116 endpoint results. Both run offline on CPU once the dependencies and archive are present.
 
-## Try the training and scoring code
+requirements-replay.txt records the exact dependency versions used for the publication replay checks with CPython 3.13.5 on Windows AMD64. For that environment:
+
+~~~sh
+python -m pip install -r requirements-replay.txt
+~~~
+
+Other supported Python environments may require different compatible dependency versions. The archive README describes the additional bundled checks.
+
+## Train and score a synthetic example
 
 ~~~sh
 python -m pip install -r requirements.txt
@@ -31,4 +39,32 @@ python -m prosl.train --graphs example/graphs.npz --ppi example/ppi.npz --member
 python -m prosl.evaluate example/fold1.npz example/splits.npz
 ~~~
 
-The example uses synthetic data. For benchmark input fields, consult the preparation scripts and the source manifests. Full benchmark data, frozen predictions, and trained weights are distributed separately from this code repository.
+The synthetic example checks the single-unseen-gene training and evaluation entry points. The default device is CPU. CUDA training can be requested with --device cuda. requirements-tested.txt records the full environment used for these checks, including the CUDA PyTorch build and analysis dependencies.
+
+## Prepare the historical benchmark inputs
+
+Obtain the exact source files named in manifests/sources.json from the listed providers and place them in a raw-data directory. The preparation command checks SHA-256 before constructing inputs and verifies derived benchmark fingerprints. Current database downloads may differ from the archived versions. Preserve the original files when reproducing the historical inputs.
+
+~~~sh
+python -m preparation.prepare_inputs /path/to/raw /path/to/prepared
+python -m preparation.prepare_splits /path/to/prepared/graphs.npz /path/to/splits
+python -m prosl.train --graphs /path/to/prepared/graphs.npz --ppi /path/to/prepared/ppi.npz --membership /path/to/prepared/modules.npz --splits /path/to/splits/CV2.npz --fold 1 --output /path/to/fold1.npz
+python -m prosl.evaluate /path/to/fold1.npz /path/to/splits/CV2.npz --fold 1
+~~~
+
+The split command reconstructs Original (CV2.npz) and Repeat (repeat.npz), with fingerprint checks. Run the desired fold using --fold 1, 2 or 3 and a distinct output path.
+
+The public training entry point covers the single-unseen-gene reference scorer. The reviewer archive supplies the saved validation/test scores and records for the reported comparisons, including Third-partition and historical Human results. Full numerical replay uses these frozen predictions. Pretrained endpoint checkpoints are currently not included in this release. End-to-end retraining of every comparator and specialized ablation requires the corresponding experiment implementations and historical inputs.
+
+## Repository layout
+
+- prosl/ contains training, degree calibration, prediction, evaluation and the single-head control.
+- preparation/ and manifests/ contain input reconstruction, split preparation, source URLs and fingerprints.
+- analysis/ contains frozen-score verification and endpoint sensitivity.
+- examples/ and tests/ contain the synthetic input generator and protocol tests.
+
+The evaluation code groups tied scores for AP. Top-ten metrics use ascending partner identifier for score ties and eligible lists longer than ten. Checkpoint metadata binds inference to the fitted fold and gene ordering.
+
+## License and data
+
+Original code is released under the MIT License in LICENSE. Biological data remain subject to the terms of their respective providers. The source manifest records provenance; the code license grants no rights to third-party datasets. Please cite the PRoSL paper and the relevant data-source publications when reporting analyses using these materials.
